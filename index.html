@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Misi Warga Negara: Banjir di Desa Sumber Rukun</title>
+<meta name="claude:search" content="Permainan escape room untuk pelajaran PPKn dengan pilihan jenjang SMP atau SMA. Siswa memecahkan tiga pos teka-teki tentang musyawarah, hak dan kewajiban warga, serta keberagaman untuk menurunkan air banjir di desa fiktif. Tampilan bertema banjir dan senja, ada layar guru berisi kunci jawaban.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{--bg:#eef4f3;--card:#fff;--ink:#14272b;--mut:#506569;--line:#cddad8;--sun:#f2a93b;--water:#1f6f78;--bad:#b3402f;--ok:#2d7a4b;--acc:#1f6f78;--hero1:#0b2630;--hero2:#1f6f78;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1d;--card:#162a2e;--ink:#e6f0ef;--mut:#9db5b8;--line:#2c4549;--bad:#ef8a78;--ok:#7bd19a;--water:#5cc0cb;--acc:#5cc0cb}}
+:root[data-theme="dark"]{--bg:#0d1a1d;--card:#162a2e;--ink:#e6f0ef;--mut:#9db5b8;--line:#2c4549;--bad:#ef8a78;--ok:#7bd19a;--water:#5cc0cb;--acc:#5cc0cb}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,Arial,sans-serif}
+.hero{background:linear-gradient(180deg,var(--hero1),var(--hero2));color:#fff;position:relative;overflow:hidden;padding:26px 18px 0}
+.hero .in{max-width:680px;margin:0 auto;position:relative;z-index:2;padding-bottom:70px}
+h1,h2,.disp{font-family:"Baloo 2","Trebuchet MS",Verdana,sans-serif;line-height:1.1;margin:0 0 8px}
+h1{font-size:2.3rem;font-weight:800}h2{font-size:1.5rem;font-weight:800}
+.hero p{margin:0;max-width:480px;color:#d8ecee}
+.sun{position:absolute;right:-30px;top:-10px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#ffd37a,var(--sun) 60%,transparent 62%);opacity:.9}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:64px;width:100%;z-index:1}
+main{max-width:680px;margin:0 auto;padding:14px 16px 48px}
+.bar{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--mut);padding:6px 11px;border-radius:99px;font-size:.85rem;cursor:pointer}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tab.done{border-color:var(--ok);color:var(--ok)}.tab.on.done{color:#fff}
+.tab.lock{opacity:.45;cursor:not-allowed}
+.gauge{margin:0 0 14px}.gauge .lab{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut)}
+.gtrack{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.gfill{height:100%;background:linear-gradient(90deg,#2aa2b0,var(--water));width:100%;transition:width .8s ease}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.pick{grid-template-columns:1fr}}
+.lv{border:0;border-radius:16px;padding:18px;text-align:left;color:#fff;cursor:pointer;font-size:1rem;min-height:128px}
+.lv .disp{font-size:2rem;font-weight:800;display:block}.lv span{display:block;opacity:.92}
+.lv.smp{background:linear-gradient(135deg,#e0891f,#f2a93b);color:#2b1a00}
+.lv.sma{background:linear-gradient(135deg,#3a3d9e,#6a5cc6)}
+.lv:hover{transform:translateY(-2px)}
+.badge{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:2px 10px;font-size:.8rem;margin-bottom:6px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:1rem;cursor:pointer}
+button.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-size:1rem;cursor:pointer}
+button.opt:hover{border-color:var(--acc)}
+button.opt.used{opacity:.5;text-decoration:line-through}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:1rem}
+.msg{margin-top:10px;font-weight:600}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.code{display:inline-block;font:800 1.8rem "Baloo 2","Trebuchet MS",sans-serif;letter-spacing:.15em;color:#7a4b00;background:#ffe2a8;border:2px dashed var(--sun);padding:2px 16px;border-radius:10px;margin:6px 0}
+.mut{color:var(--mut);font-size:.92rem}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+ol{padding-left:20px}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="sun"></div>
+<div class="in"><h1>Misi Warga Negara</h1><p>Banjir melanda Desa Sumber Rukun. Kelasmu adalah tim relawan. Pecahkan tiga pos, turunkan air, dan buka pintu balai desa.</p></div>
+<svg class="waves" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q100 0 200 30 T400 30 T600 30 T800 30 V64 H0Z" fill="#2aa2b0" opacity=".55"/><path d="M0 40 Q100 14 200 40 T400 40 T600 40 T800 40 V64 H0Z" fill="var(--bg)"/></svg>
+</header>
+<main>
+<div class="bar" id="bar"></div>
+<div id="gauge"></div>
+<div id="view"></div>
+</main>
+<script>
+(function(){
+var FR=["SUM","BER","RUKUN"],ANS="SUMBERRUKUN";
+var LV={
+smp:{n:"SMP",sub:"Kelas 7–9",p:[
+ {t:"Musyawarah warga",type:"order",q:"Warga berselisih soal tempat memindahkan barang. Ketuk langkah musyawarah mufakat dari yang pertama sampai terakhir.",
+  items:["Masalah disampaikan kepada seluruh warga","Setiap warga menyampaikan pendapat","Pendapat dibahas dengan saling mendengarkan","Warga mencapai kesepakatan bersama","Hasil kesepakatan dijalankan bersama"],disp:[3,0,4,2,1],
+  key:"Urutan: masalah disampaikan, tiap warga berpendapat, dibahas bersama, mufakat, dijalankan. Tujuan: mengenal langkah musyawarah (Sila Keempat)."},
+ {t:"Hak dan kewajiban",type:"match",q:"Tentukan apakah tiap pernyataan termasuk hak atau kewajiban warga.",
+  opts:[["","Pilih"],["Hak","Hak"],["Kewajiban","Kewajiban"]],
+  cases:[["Anak-anak desa berhak bersekolah lagi setelah banjir surut.","Hak"],["Warga ikut kerja bakti membersihkan lumpur di jalan.","Kewajiban"],["Warga menyampaikan usulan perbaikan tanggul di balai desa.","Hak"],["Warga menaati aturan pengungsian yang telah disepakati.","Kewajiban"]],
+  key:"Hak, Kewajiban, Hak, Kewajiban. Tujuan: membedakan hak dan kewajiban warga."},
+ {t:"Posko pengungsi",type:"choice",q:"Di posko, seorang pengungsi minta tempat salat yang tenang. Pengungsi lain, penganut kepercayaan berbeda, meminta ruang untuk berdoa sendiri. Ruang tersisa hanya satu. Apa keputusan tim?",
+  opts:[["Ruang diberikan kepada kelompok yang jumlahnya lebih banyak.",0,"Jumlah yang banyak tidak otomatis mengalahkan kelompok kecil. Ingat Sila Kedua dan Ketiga."],["Panitia memutuskan sendiri agar cepat.",0,"Keputusan sepihak mengabaikan musyawarah di Pos 1."],["Pengungsi dan relawan bermusyawarah, lalu ruang dipakai bergiliran sesuai jadwal.",1,""],["Tidak ada yang diberi ruang supaya tidak ada yang iri.",0,"Menutup semua pintu bukan keadilan. Hak beribadah tetap dijaga."]],
+  key:"Jawaban: musyawarah dan ruang dipakai bergiliran. Tujuan: menghargai perbedaan keyakinan (Sila Pertama dan Ketiga)."}],
+ refl:["Keputusan mana yang paling sulit disepakati, dan mengapa?","Apa yang terjadi jika satu kelompok warga tidak didengar?","Di sekolahmu, di mana musyawarah seperti ini bisa dipakai?"]},
+sma:{n:"SMA",sub:"Kelas 10–12",p:[
+ {t:"Musyawarah dan jalan buntu",type:"order",q:"Rapat desa buntu: ada dua usul tanggul yang sama kuat. Susun langkah pengambilan keputusan yang sesuai Sila Keempat, dari awal sampai pelaksanaan.",
+  items:["Masalah dan data kerusakan disampaikan terbuka","Wakil warga menyampaikan pendapat beserta alasannya","Pendapat dibahas dengan saling mendengarkan untuk mencari titik temu","Warga berupaya mencapai mufakat","Jika mufakat tidak tercapai, ditempuh pemungutan suara","Keputusan dijalankan dan dipertanggungjawabkan bersama"],disp:[4,1,5,0,3,2],
+  key:"Urutan: data terbuka, pendapat beralasan, dibahas, upaya mufakat, voting sebagai jalan terakhir, pelaksanaan dan tanggung jawab. Tujuan: memahami bahwa voting bukan langkah pertama."},
+ {t:"Pasal dan hak konstitusional",type:"match",q:"Cocokkan tiap peristiwa dengan pasal UUD NRI Tahun 1945 yang mendasarinya.",
+  opts:[["","Pilih pasal"],["31","Pasal 31 ayat (1): hak mendapat pendidikan"],["28E","Pasal 28E ayat (3): kebebasan menyampaikan pendapat"],["28H","Pasal 28H ayat (1): lingkungan hidup yang baik dan sehat"],["28I","Pasal 28I ayat (2): bebas dari perlakuan diskriminatif"]],
+  cases:[["Anak-anak desa tidak dapat bersekolah karena sekolah terendam.","31"],["Warga menyampaikan usulan perbaikan tanggul dalam rapat balai desa.","28E"],["Warga menuntut lingkungan yang bersih dan sehat setelah banjir surut.","28H"],["Bantuan dibagikan kepada semua pengungsi tanpa membedakan suku atau agama.","28I"]],
+  key:"31, 28E, 28H, 28I. Tujuan: mengaitkan peristiwa nyata dengan pasal hak warga negara."},
+ {t:"Hoaks di grup warga",type:"choice",q:"Di grup WhatsApp warga beredar pesan bahwa banjir terjadi karena ulah pendatang, tanpa bukti. Warga mulai marah dan mengancam. Apa langkah tim relawan?",
+  opts:[["Ikut menyebarkan agar warga waspada.",0,"Menyebarkan kabar tanpa bukti memperbesar kebencian. Ingat Sila Kedua dan Ketiga."],["Memeriksa sumber pesan, memberi klarifikasi berbukti, lalu mengajak warga bermusyawarah.",1,""],["Mengabaikan karena hanya masalah grup chat.",0,"Hoaks yang dibiarkan dapat memecah warga dan menimbulkan kekerasan."],["Mengeluarkan semua pendatang dari grup.",0,"Itu diskriminatif dan tidak menyelesaikan masalah."]],
+  key:"Jawaban: verifikasi, klarifikasi berbukti, musyawarah. Tujuan: literasi digital dan persatuan (Sila Ketiga) serta nonkekerasan (Sila Kedua)."}],
+ refl:["Mengapa voting dijadikan jalan terakhir, bukan langkah pertama?","Bagaimana hoaks dapat melemahkan persatuan, dan apa tanggung jawab warga digital?","Hak apa dari keempat pasal tadi yang paling sering diabaikan di sekitarmu, dan apa solusinya?"]}};
+var S={lv:null,cur:0,done:[false,false,false],won:false,guru:false,pick:[]};
+var view=document.getElementById('view'),bar=document.getElementById('bar'),gauge=document.getElementById('gauge');
+function nDone(){return S.done.filter(Boolean).length}
+function showGauge(){
+ if(!S.lv){gauge.innerHTML='';return}
+ var pct=S.won?0:Math.round(100-nDone()*33);
+ gauge.innerHTML='<div class="gauge"><div class="lab"><span>Permukaan air banjir</span><span>'+pct+'%</span></div><div class="gtrack"><div class="gfill" style="width:'+pct+'%"></div></div></div>';
+}
+function tabs(){
+ bar.innerHTML='';
+ ["Mulai","Pos 1","Pos 2","Pos 3","Akhir","Layar guru"].forEach(function(n,i){
+  var b=document.createElement('button');b.className='tab';b.textContent=n;
+  var lock=(i>=1&&i<=4&&!S.lv)||(i>=2&&i<=3&&!S.done[i-2])||(i===4&&!S.done.every(Boolean));
+  if((i===5&&S.guru)||(i<5&&!S.guru&&S.cur===i))b.classList.add('on');
+  if(i>=1&&i<=3&&S.done[i-1])b.classList.add('done');
+  if(lock&&i<5)b.classList.add('lock');
+  b.onclick=function(){
+   if(i===5){S.guru=true;render();return}
+   if(lock)return;S.guru=false;S.cur=i;render()};
+  bar.appendChild(b)});
+}
+function go(i){S.guru=false;S.cur=i;S.pick=[];render()}
+function start(){
+ view.innerHTML='<div class="card"><h2>Pilih jenjangmu</h2><p class="mut">Soal dan kasusnya disesuaikan dengan tingkatan. Satu kelas memilih jenjang yang sama.</p><div class="pick"><button class="lv smp" data-l="smp"><span class="disp">SMP</span><span>Kelas 7–9</span><span>Soal konkret dan bertahap</span></button><button class="lv sma" data-l="sma"><span class="disp">SMA</span><span>Kelas 10–12</span><span>Kasus pasal, hoaks, dan dilema</span></button></div></div><div class="card"><h2>Ceritanya</h2><p>Hujan deras tiga hari membuat sungai meluap. Tanggul retak, jalan terendam, dan puluhan warga butuh tempat mengungsi. Setiap pos yang selesai membuka satu potongan kode dan menurunkan air. Gabungkan tiga potongan untuk membuka pintu balai desa. Bermain berkelompok 5–6 orang, sekitar 40 menit.</p></div>';
+ view.querySelectorAll('.lv').forEach(function(b){b.onclick=function(){S.lv=b.dataset.l;S.done=[false,false,false];S.won=false;go(1)}});
+}
+function pos(i){
+ var L=LV[S.lv],p=L.p[i],h='<div class="card"><span class="badge">'+L.n+' · '+L.sub+'</span><h2>Pos '+(i+1)+': '+p.t+'</h2><p>'+p.q+'</p><div id="body"></div><div class="msg" id="m"></div></div>';
+ view.innerHTML=h;var body=document.getElementById('body'),m=document.getElementById('m');
+ function solved(){
+  S.done[i]=true;showGauge();
+  document.querySelector('.card').insertAdjacentHTML('beforeend','<p class="ok msg">Benar! Potongan kode '+(i+1)+':</p><div class="code">'+FR[i]+'</div><br><button class="btn" id="nx">'+(i<2?'Ke Pos '+(i+2):'Buka pintu balai desa')+'</button>');
+  document.getElementById('nx').onclick=function(){go(i<2?i+2:4)};tabs()}
+ if(p.type==='order'){
+  var n=p.items.length,pk=S.done[i]?p.items.map(function(_,k){return k}):S.pick;
+  p.disp.forEach(function(k){var b=document.createElement('button');b.className='opt'+(pk.indexOf(k)>-1?' used':'');b.textContent=p.items[k];
+   b.onclick=function(){if(S.done[i]||pk.indexOf(k)>-1)return;
+    if(k!==S.pick.length){m.className='msg bad';m.textContent='Urutan belum tepat. Apa yang harus terjadi lebih dulu? Ulangi dari awal.';S.pick=[];setTimeout(function(){pos(i)},1300);return}
+    S.pick.push(k);if(S.pick.length===n){S.done[i]=true}pos(i)};body.appendChild(b)});
+  if(S.done[i])solvedShow();
+ }else if(p.type==='match'){
+  var h2='';p.cases.forEach(function(c,k){h2+='<p><b>'+(k+1)+'.</b> '+c[0]+'</p><select data-k="'+k+'" aria-label="Jawaban '+(k+1)+'">'+p.opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select>'});
+  body.innerHTML=h2+'<p><button class="btn" id="chk">Periksa jawaban</button></p>';
+  var sel=body.querySelectorAll('select');
+  if(S.done[i]){sel.forEach(function(s,k){s.value=p.cases[k][1];s.disabled=true});solvedShow()}
+  document.getElementById('chk').onclick=function(){
+   if(S.done[i])return;var okc=0,empty=false;sel.forEach(function(s,k){if(!s.value)empty=true;if(s.value===p.cases[k][1])okc++});
+   if(empty){m.className='msg bad';m.textContent='Isi semua jawaban dulu.';return}
+   if(okc===p.cases.length){S.done[i]=true;pos(i)}else{m.className='msg bad';m.textContent=okc+' dari '+p.cases.length+' tepat. Baca ulang yang belum cocok, lalu coba lagi.'}};
+ }else{
+  p.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o[0];
+   b.onclick=function(){if(S.done[i])return;if(o[1]){S.done[i]=true;pos(i)}else{m.className='msg bad';m.textContent=o[2]}};body.appendChild(b)});
+  if(S.done[i])solvedShow();
+ }
+ function solvedShow(){showGauge();document.querySelector('.card').insertAdjacentHTML('beforeend','<p class="ok msg">Benar! Potongan kode '+(i+1)+':</p><div class="code">'+FR[i]+'</div><br><button class="btn" id="nx">'+(i<2?'Ke Pos '+(i+2):'Buka pintu balai desa')+'</button>');document.getElementById('nx').onclick=function(){go(i<2?i+2:4)}}
+ tabs();
+}
+function fin(){
+ var L=LV[S.lv],h;
+ if(S.won){h='<div class="card"><span class="badge">'+L.n+'</span><h2>Desa terselamatkan!</h2><p class="ok msg">Pintu terbuka dan air banjir surut. Tim relawan menyelesaikan masalah dengan musyawarah dan keadilan.</p><p><b>Refleksi kelompok (5 menit):</b></p><ol>'+L.refl.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ol></div>'}
+ else h='<div class="card"><h2>Pintu balai desa</h2><p>Gabungkan tiga potongan kode (<b>'+FR.join('</b> + <b>')+'</b>) menjadi nama desa, tanpa spasi.</p><input type="text" id="in" autocomplete="off" aria-label="Kode gabungan"><p><button class="btn" id="ck">Buka pintu</button></p><div class="msg" id="m"></div></div>';
+ view.innerHTML=h;
+ if(!S.won)document.getElementById('ck').onclick=function(){
+  var v=document.getElementById('in').value.replace(/\s/g,'').toUpperCase();
+  if(v===ANS){S.won=true;showGauge();fin()}else{var m=document.getElementById('m');m.className='msg bad';m.textContent='Kode belum tepat. Periksa urutan potongan dari Pos 1 sampai Pos 3.'}};
+ tabs();
+}
+function guru(){
+ var h='<div class="card"><h2>Layar guru</h2><p class="mut">Layar ini tidak dibuka siswa. Persiapan: bagikan tautan atau kode QR, minta kelas memilih satu jenjang. Kode akhir kedua jenjang: <b>SUMBERRUKUN</b>.</p>';
+ ['smp','sma'].forEach(function(k){h+='<h3 class="disp">'+LV[k].n+' · '+LV[k].sub+'</h3><div class="wrap"><table><tr><th>Pos</th><th>Kunci dan tujuan belajar</th></tr>'+LV[k].p.map(function(p,i){return '<tr><td>'+(i+1)+'</td><td>'+p.key+'</td></tr>'}).join('')+'</table></div>'});
+ h+='<p><b>Diskusi lima menit:</b> minta tiap kelompok menyebut satu keputusan tersulit dan mengaitkannya dengan satu sila Pancasila.</p></div>';
+ view.innerHTML=h;tabs();
+}
+function render(){
+ showGauge();
+ if(S.guru)return guru();
+ if(S.cur===0)start();else if(S.cur<4)pos(S.cur-1);else fin();
+ tabs();
+}
+render();
+})();
+</script>
+</body>
+</html>
